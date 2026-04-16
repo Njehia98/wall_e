@@ -1,14 +1,18 @@
 ## RAG
 
 ## We start by chunking
-## Settig up the environment
+## Setting up the environment
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-## Chunking
+## Chunking documents
 DATA_DIR=data/docs python -m ingestion.cli.chunk_dir --fresh
 
+## Chunking database
+## Use --fresh after an interrupted run to clear stale/orphan chunks.
+python -m ingestion.cli.chunk_db --fresh 
+python -m ingestion.cli.chunk_db
 
 ## Then we fire up the API to handle queries
 ### Using Docker Compose (Recommended)
